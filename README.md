@@ -1,36 +1,181 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# TechStart - Coming Soon Landing Page
 
-## Getting Started
+A modern, animated "Coming Soon" landing page built with Next.js, React, and Tailwind CSS. Features email capture, smooth animations, and a professional startup aesthetic.
 
-First, run the development server:
+## 🚀 Features
 
+- **Modern Design**: Clean, minimal startup-style aesthetic with soft gradients
+- **Email Capture**: Functional waitlist signup with form validation
+- **Animated Product Showcase**: Interactive feature carousel with smooth animations
+- **Fully Responsive**: Optimized for desktop and mobile devices
+- **Production Ready**: Clean component structure and production-ready code
+- **Vercel Optimized**: Ready for instant deployment to Vercel
+
+## 🛠 Tech Stack
+
+- **Framework**: Next.js 16 (App Router)
+- **Language**: TypeScript
+- **Styling**: Tailwind CSS
+- **UI Components**: Custom reusable components
+- **Animations**: Tailwind CSS animations + custom keyframes
+- **Deployment**: Optimized for Vercel
+
+## 📦 Installation
+
+1. Clone the repository:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone <your-repo-url>
+cd coming-soon
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Install dependencies:
+```bash
+npm install
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. Run the development server:
+```bash
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+4. Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-## Learn More
+## 🎨 Customization
 
-To learn more about Next.js, take a look at the following resources:
+### Branding
+Update the branding in `src/app/page.tsx`:
+- Change "TechStart" to your brand name
+- Update the logo in the header
+- Modify colors in `tailwind.config.ts`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Email Service Integration
+The current setup uses a mock API. To integrate with a real email service:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. **MailerLite**:
+```bash
+npm install @mailerlite/mailerlite-nodejs
+```
 
-## Deploy on Vercel
+2. **ConvertKit**:
+```bash
+npm install @convertkit/js-sdk
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+3. **Resend**:
+```bash
+npm install resend
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Then update `src/app/api/waitlist/route.ts` with your service's API integration.
+
+### Environment Variables
+Create a `.env.local` file for your API keys:
+
+```env
+# Email Service API Keys
+MAILERLITE_API_KEY=your_api_key_here
+MAILERLITE_GROUP_ID=your_group_id_here
+
+# Or for other services
+CONVERTKIT_API_KEY=your_api_key_here
+CONVERTKIT_FORM_ID=your_form_id_here
+
+RESEND_API_KEY=your_api_key_here
+RESEND_FROM_EMAIL=your_email@domain.com
+```
+
+## 🚀 Deployment
+
+### Vercel (Recommended)
+
+1. Push your code to GitHub
+2. Connect your repository to [Vercel](https://vercel.com)
+3. Add environment variables in Vercel dashboard
+4. Deploy!
+
+The project is optimized for Vercel with:
+- Automatic builds on git push
+- Edge optimization
+- Built-in analytics
+
+### Other Platforms
+
+```bash
+# Build for production
+npm run build
+
+# Start production server
+npm start
+```
+
+## 📁 Project Structure
+
+```
+src/
+├── app/
+│   ├── api/
+│   │   └── waitlist/
+│   │       └── route.ts      # Email capture API
+│   ├── page.tsx              # Main landing page
+│   └── layout.tsx            # Root layout
+├── components/
+│   ├── ui/
+│   │   ├── Button.tsx        # Reusable button component
+│   │   ├── Input.tsx         # Reusable input component
+│   │   └── index.ts          # UI exports
+│   ├── EmailSignup.tsx       # Email signup form
+│   └── ProductShowcase.tsx   # Animated product showcase
+├── lib/
+│   └── utils.ts              # Utility functions
+└── styles/
+    └── globals.css           # Global styles
+```
+
+## 🎯 Customization Tips
+
+### Colors
+Modify the color scheme in `tailwind.config.ts`:
+- `primary`: Main brand color (blue by default)
+- `neutral`: Text and background colors
+
+### Animations
+Add new animations in `tailwind.config.ts`:
+- `fade-in`: Smooth opacity transition
+- `slide-up`: Upward slide animation
+- `pulse-slow`: Gentle pulsing effect
+- `float`: Floating animation
+- `bounce-gentle`: Subtle bouncing
+
+### Features
+Update the product features in `src/components/ProductShowcase.tsx`:
+- Add new features to the `features` array
+- Customize icons, colors, and descriptions
+- Adjust animation timing
+
+## 📱 Responsive Design
+
+The landing page is fully responsive with:
+- Mobile-first approach
+- Adaptive typography
+- Touch-friendly interactions
+- Optimized layouts for all screen sizes
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create your feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add some amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
+
+## 📄 License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## 🆘 Support
+
+If you have any questions or need help with customization, feel free to open an issue in the repository.
+
+---
+
+Built with ❤️ using Next.js and Tailwind CSS
